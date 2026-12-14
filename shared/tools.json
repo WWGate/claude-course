@@ -1,0 +1,18 @@
+[
+  {
+    "name": "lookup_order",
+    "description": "Look up one customer order in the SupportDesk order system by its order number. Use it whenever the customer mentions an order number and asks about delivery, status, items or totals. It returns the order's status, items, total, carrier and estimated delivery date. It does not return payment card details and cannot change an order. If the order does not exist, it returns an error.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order number, digits only, for example 1042."
+        }
+      },
+      "required": ["order_id"],
+      "additionalProperties": false
+    },
+    "strict": true
+  }
+]

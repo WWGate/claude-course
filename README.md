@@ -69,5 +69,5 @@ Activate the virtual environment in every new terminal (`source .venv/bin/activa
 
 - It lives in `.env` only. `.env` is in `.gitignore`. Never commit it or paste it in chat.
 - Do not set `ANTHROPIC_API_KEY` globally in your shell profile. Claude Code would
-  then bill your API credits instead of your Pro plan.
+  then bill your API credits instead of your Team plan.
 - Revoke the key in the Console after the course.

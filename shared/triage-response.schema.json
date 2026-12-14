@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["billing", "shipping", "refund", "technical", "account", "other"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "urgent"]
+    },
+    "customer_name": { "type": "string" },
+    "order_id": { "type": ["string", "null"] },
+    "summary": {
+      "type": "string",
+      "description": "One sentence, in English, describing what the customer needs."
+    },
+    "order_status": {
+      "type": ["string", "null"],
+      "description": "The status returned by lookup_order, or null if no order was looked up or it was not found."
+    },
+    "suggested_reply": {
+      "type": "string",
+      "description": "A short, polite reply to the customer, in the customer's language, using the order data when available."
+    }
+  },
+  "required": ["category", "priority", "customer_name", "order_id", "summary", "order_status", "suggested_reply"],
+  "additionalProperties": false
+}

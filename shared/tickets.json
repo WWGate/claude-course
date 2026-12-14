@@ -1,0 +1,12 @@
+[
+  { "id": "T-001", "email": "Hi, this is Lina Haddad. I ordered a keyboard and a USB-C hub last week, order 1042. It says shipped but I have no idea when it arrives. Can you tell me?" },
+  { "id": "T-002", "email": "Hello, I was charged twice for my monitor (order 1043). Please refund the extra charge as soon as possible. Omar Nasser" },
+  { "id": "T-003", "email": "I can't log in to my account. The password reset email never arrives and I have tried five times. I need to download my invoices today for my accountant!! - Sara Khoury" },
+  { "id": "T-004", "email": "Order #1045 was supposed to arrive three days ago. This is the second time you are late. I want to know what is going on. Yousef Darwish" },
+  { "id": "T-005", "email": "Good morning. Do you ship to Aqaba, and how long does delivery usually take? Thanks, Dana" },
+  { "id": "T-006", "email": "The docking station from order 1047 arrived but none of the USB ports work. I have tried two laptops and three cables. Khaled Mansour" },
+  { "id": "T-007", "email": "مرحبا، أنا رانيا عزيز. طلبت استرجاع المبلغ للطلب رقم 1048 قبل أسبوعين ولم يصلني أي شيء على البطاقة حتى الآن. متى سيصل المبلغ؟" },
+  { "id": "T-008", "email": "Your website shows the office chair at 310 USD but my invoice for order 1049 says 325 USD. Why is there a difference? Tariq Odeh" },
+  { "id": "T-009", "email": "I want to change the email address on my account from my old work address to my personal one. How do I do that? Regards, Maya Saleh" },
+  { "id": "T-010", "email": "Just wanted to say the support agent yesterday was fantastic. Problem solved in five minutes. Keep it up! - Nour" }
+]

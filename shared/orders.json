@@ -1,0 +1,10 @@
+[
+  { "order_id": "1042", "customer_name": "Lina Haddad", "status": "shipped", "items": ["Wireless keyboard", "USB-C hub"], "total": 84.50, "currency": "USD", "carrier": "Aramex", "estimated_delivery": "2026-12-03" },
+  { "order_id": "1043", "customer_name": "Omar Nasser", "status": "delivered", "items": ["27-inch monitor"], "total": 219.00, "currency": "USD", "carrier": "DHL", "estimated_delivery": "2026-11-20" },
+  { "order_id": "1044", "customer_name": "Sara Khoury", "status": "processing", "items": ["Laptop stand", "Webcam"], "total": 96.25, "currency": "USD", "carrier": null, "estimated_delivery": "2026-12-08" },
+  { "order_id": "1045", "customer_name": "Yousef Darwish", "status": "delayed", "items": ["Mechanical keyboard"], "total": 129.99, "currency": "USD", "carrier": "Aramex", "estimated_delivery": "2026-12-12" },
+  { "order_id": "1046", "customer_name": "Maya Saleh", "status": "cancelled", "items": ["Noise-cancelling headphones"], "total": 179.00, "currency": "USD", "carrier": null, "estimated_delivery": null },
+  { "order_id": "1047", "customer_name": "Khaled Mansour", "status": "shipped", "items": ["Docking station", "HDMI cable"], "total": 148.75, "currency": "USD", "carrier": "FedEx", "estimated_delivery": "2026-12-01" },
+  { "order_id": "1048", "customer_name": "Rania Aziz", "status": "refunded", "items": ["Ergonomic mouse"], "total": 45.00, "currency": "USD", "carrier": "DHL", "estimated_delivery": "2026-11-15" },
+  { "order_id": "1049", "customer_name": "Tariq Odeh", "status": "delivered", "items": ["Office chair"], "total": 310.00, "currency": "USD", "carrier": "Aramex", "estimated_delivery": "2026-11-18" }
+]

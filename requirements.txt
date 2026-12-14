@@ -1,0 +1,15 @@
+# One virtual environment for the whole course repository:
+#   python -m venv .venv
+#   source .venv/bin/activate        (Windows: .venv\Scripts\activate)
+#   pip install -r requirements.txt
+#
+# Day 1: the Claude API service
+anthropic>=2.20
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-dotenv>=1.0
+# Day 2: agent, MCP server and tests
+claude-agent-sdk>=0.2
+mcp>=2.3,<3
+pytest>=8
+httpx>=0.27

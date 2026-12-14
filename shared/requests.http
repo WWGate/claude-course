@@ -1,0 +1,205 @@
+# SupportDesk course: raw Messages API requests (Day 1, Session 2)
+#
+# VS Code: install the "REST Client" extension, copy shared/.env.example to
+# shared/.env, paste your key, then click "Send Request" above any request.
+# JetBrains IDEs: replace {{apiKey}} using an http-client.private.env.json file.
+# Postman or curl: copy the URL, headers and body by hand.
+
+@apiKey = {{$dotenv ANTHROPIC_API_KEY}}
+@model = claude-haiku-5-5
+@version = 2026-10-21
+
+### 1. The smallest possible request
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 300,
+  "messages": [
+    { "role": "user", "content": "In one sentence, what does a support ticket triage system do?" }
+  ]
+}
+
+### 2. Add a system prompt (who Claude is and how it should answer)
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 300,
+  "system": "You are the support assistant for SupportDesk, an online electronics shop. Answer in at most two sentences. If you do not know something, say so.",
+  "messages": [
+    { "role": "user", "content": "Do you ship to Aqaba?" }
+  ]
+}
+
+### 3. Multi-turn: the API is stateless, so you resend the whole conversation
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 300,
+  "system": "You are the support assistant for SupportDesk. Answer in at most two sentences.",
+  "messages": [
+    { "role": "user", "content": "My name is Lina and my order number is 1042." },
+    { "role": "assistant", "content": "Thanks, Lina. I have noted order 1042. How can I help?" },
+    { "role": "user", "content": "What was my order number again?" }
+  ]
+}
+
+### 4. Streaming: same request plus "stream": true (response is server-sent events)
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 300,
+  "stream": true,
+  "messages": [
+    { "role": "user", "content": "Write three short tips for answering an angry customer." }
+  ]
+}
+
+### 5. Error on purpose: wrong key -> 401 authentication_error
+POST https://api.anthropic.com/v1/messages
+x-api-key: sk-ant-this-key-is-wrong
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 100,
+  "messages": [{ "role": "user", "content": "Hello" }]
+}
+
+### 6. Error on purpose: missing max_tokens -> 400 invalid_request_error
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "messages": [{ "role": "user", "content": "Hello" }]
+}
+
+### 7. Structured output (Session 4): the reply must match a JSON schema
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 500,
+  "system": "You triage customer support emails for SupportDesk, an online electronics shop.",
+  "messages": [
+    { "role": "user", "content": "Order #1045 was supposed to arrive three days ago. This is the second time you are late. I want to know what is going on. Yousef Darwish" }
+  ],
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "enum": ["billing", "shipping", "refund", "technical", "account", "other"] },
+          "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+          "customer_name": { "type": "string" },
+          "order_id": { "type": ["string", "null"] },
+          "summary": { "type": "string" }
+        },
+        "required": ["category", "priority", "customer_name", "order_id", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
+
+### 8a. Tool use, step 1 (Session 5): Claude answers with a tool_use block
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 500,
+  "tools": [
+    {
+      "name": "lookup_order",
+      "description": "Look up one customer order in the SupportDesk order system by its order number. Use it whenever the customer mentions an order number and asks about delivery, status, items or totals. It returns the order's status, items, total, carrier and estimated delivery date. If the order does not exist, it returns an error.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "description": "The order number, digits only, for example 1042." }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      },
+      "strict": true
+    }
+  ],
+  "messages": [
+    { "role": "user", "content": "Where is order 1042?" }
+  ]
+}
+
+### 8b. Tool use, step 2: send the tool result back.
+# 1) Copy the WHOLE "content" array from the 8a response and paste it over the
+#    assistant "content" array below, unchanged (keep every block, including any
+#    "thinking" block: the API expects the assistant turn exactly as it sent it).
+# 2) Paste the tool_use block's "id" into "tool_use_id" (PASTE_TOOL_USE_ID).
+# 3) Send. Claude now answers in plain language using the tool result.
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{apiKey}}
+anthropic-version: {{version}}
+content-type: application/json
+
+{
+  "model": "{{model}}",
+  "max_tokens": 500,
+  "tools": [
+    {
+      "name": "lookup_order",
+      "description": "Look up one customer order in the SupportDesk order system by its order number. Use it whenever the customer mentions an order number and asks about delivery, status, items or totals. It returns the order's status, items, total, carrier and estimated delivery date. If the order does not exist, it returns an error.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "description": "The order number, digits only, for example 1042." }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      },
+      "strict": true
+    }
+  ],
+  "messages": [
+    { "role": "user", "content": "Where is order 1042?" },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "tool_use", "id": "PASTE_TOOL_USE_ID", "name": "lookup_order", "input": { "order_id": "1042" } }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "PASTE_TOOL_USE_ID",
+          "content": "{\"order_id\":\"1042\",\"status\":\"shipped\",\"carrier\":\"Aramex\",\"estimated_delivery\":\"2026-12-03\"}"
+        }
+      ]
+    }
+  ]
+}

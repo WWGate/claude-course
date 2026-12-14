@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["billing", "shipping", "refund", "technical", "account", "other"],
+      "description": "The single best category for the ticket."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "urgent"],
+      "description": "urgent = customer is blocked or money is at risk; low = general question."
+    },
+    "customer_name": {
+      "type": "string",
+      "description": "The customer's name as written in the email, or 'Unknown'."
+    },
+    "order_id": {
+      "type": ["string", "null"],
+      "description": "The order number mentioned in the email, digits only, or null if none."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence, in English, describing what the customer needs."
+    }
+  },
+  "required": ["category", "priority", "customer_name", "order_id", "summary"],
+  "additionalProperties": false
+}
