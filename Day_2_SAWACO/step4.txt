@@ -1,0 +1,5 @@
+PROMPT:
+Build a chat page for the procurement assistant in Procurement.Api/wwwroot. Audience: our purchasing team, on desktop. Tone: calm and professional. A message list and an input; while the agent works, show progress. Show each purchase request as a card: product, supplier, quantity, total and a status badge, approved or pending approval. Support Arabic and English, right-to-left when Arabic. It calls POST /api/procurement/ask.
+
+
+TEST:

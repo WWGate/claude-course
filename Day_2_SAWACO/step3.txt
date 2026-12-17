@@ -1,0 +1,2 @@
+PROMPT:
+Add POST /api/procurement/ask to Procurement.Api. It forwards the message to the agent service at AGENT_URL and returns its JSON. Reject empty messages and messages over 2,000 characters. 60-second timeout; if the agent fails, return 502 with a safe message. Protect the calls between the API and the agent, in both directions, with a shared service key from configuration, never hard-coded. Add a rate limit: 10 requests per minute per client.

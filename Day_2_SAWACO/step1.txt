@@ -1,0 +1,19 @@
+PROMPT:
+/feature-dev Create an ASP.NET Core 8 minimal API, Procurement.Api, following our sawaco-dotnet-api skill. Sample data in data/catalog.json: 15 electrical products, each with offers from 3 suppliers, unit prices in USD. Endpoints: GET /api/products?q=, GET /api/products/{id}/offers, POST /api/purchase-requests with productId, supplierId, quantity. The API computes the total from its own price. Over $1000: pending_approval, otherwise approved. Quantity 1 to 10,000. Add xUnit tests for the rule and run them.
+
+TEST:
+GET endpoints: paste these into the browser
+
+#all 15 products
+http://localhost:5133/api/products
+
+#search
+http://localhost:5133/api/products?q=cable
+
+#offers for one product, cheapest first
+http://localhost:5133/api/products/P-001/offers
+
+# Create purchase order
+curl -i -H "Content-Type: application/json" \
+  -d '{"productId":"P-002","supplierId":"SUP-004","quantity":8}' \
+  http://localhost:5133/api/purchase-requests
